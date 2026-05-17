@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUCCPS Placement Research Questionnaire</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #f8f9fa;
+            --text-color: #333;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e9ecef;
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 650px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .description {
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        select, input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .invalid-input {
+            border: 2px solid var(--danger-color) !important;
+            background-color: #fff8f8;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #004085;
+        }
+
+        .btn-exit {
+            background-color: var(--danger-color);
+        }
+
+        .btn-exit:hover {
+            background-color: #bd2130;
+        }
+
+        .radio-group {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .radio-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            font-weight: normal;
+            min-width: 35px;
+        }
+
+        .radio-label input {
+            margin-top: 5px;
+        }
+
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #f5c6cb;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .status-alert {
+            display: none;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .loader-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #dee2e6;
+            text-align: center;
+            font-size: 12px;
+            color: #6c757d;
+        }
+
+        .grid-questions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <form id="researchForm" method="POST">
+        
+        <!-- HIDDEN METADATA FIELDS -->
+        <input type="hidden" id="hidden_kcse_year" name="kcse_year">
+        <input type="hidden" id="hidden_placement_status" name="placement_status">
+        <input type="hidden" id="hidden_satisfaction" name="satisfaction_rating">
+
+        <!-- ================= VIEW 1: LANDING PAGE ================= -->
+        <div id="view-landing" class="view active">
+            <h1>KUCCPS Placement Research Survey</h1>
+            <p class="description">
+                Welcome to our national research questionnaire. This study aims to evaluate the efficiency, equity, and hurdles encountered by students navigating the Kenya Universities and Colleges Central Placement Service (KUCCPS) portal. Your response remains fully confidential.
+            </p>
+            <div class="form-group">
+                <label for="kcse_year_select">Select Your KCSE Examination Year:</label>
+                <select id="kcse_year_select">
+                    <option value="">-- Choose Year --</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">Earlier</option>
+                </select>
+            </div>
+            <button type="button" onclick="validateLandingPage()">Proceed to Survey</button>
+        </div>
+
+        <!-- ================= VIEW 2: INVALID YEAR BLOCKER ================= -->
+        <div id="view-invalid-year" class="view">
+            <h2>Eligibility Restriction</h2>
+            <div class="error-message">
+                This specific research survey is explicitly tailored for the **2024 and 2025 KCSE cohorts** only.
+            </div>
+            <button type="button" class="btn-exit" onclick="exitSurvey()">Exit Survey</button>
+        </div>
+
+        <!-- ================= VIEW 3: USER NAME & PLACEMENT STATUS SELECTION ================= -->
+        <div id="view-status-selection" class="view">
+            <h2>Survey Participant Identity & Status</h2>
+            <div class="form-group">
+                <label for="user_full_name">Enter Your Full Name:</label>
+                <input type="text" id="user_full_name" name="full_name" placeholder="Firstname Middlename Surname">
+            </div>
+            <div class="form-group">
+                <label for="status_select">What is your current KUCCPS status?</label>
+                <select id="status_select" onchange="handleStatusRouting(this.value)">
+                    <option value="">-- Select Status --</option>
+                    <option value="secured">Secured a Place</option>
+                    <option value="not_secured">Not Secured a Place</option>
+                    <option value="awaiting_revision">Awaiting Revision</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 4: FORM A (SECURED A PLACE) ================= -->
+       <div id="form-secured" class="view status-form-view">
+            <h2>Category: Secured a Place</h2>
+            <div class="grid-questions">
+                <div class="form-group">
+                    <label>1. Which tier of institution were you placed to?</label>
+                    <select name="sec_q1" class="req-f">
+                        <option value="">-- Select Institution Type --</option>
+                        <option value="Public University">Public University</option>
+                        <option value="Private University">Private University</option>
+                        <option value="National Polytechnic">National Polytechnic / TVET</option>
+                        <option value="TTI / College">Technical Training Institute / College</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>2. Was it your 1st, 2nd, or 3rd choice option?</label>
+                    <select name="sec_q2" class="req-f">
+                        <option value="">-- Select Choice Level --</option>
+                        <option value="1st Choice">1st Choice</option>
+                        <option value="2nd Choice">2nd Choice</option>
+                        <option value="3rd Choice">3rd Choice</option>
+                        <option value="4th Choice / None">4th Choice or Lower / System Allocated</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>3. Is the course aligned with your initial career goals?</label>
+                    <select name="sec_q3" class="req-f">
+                        <option value="">-- Select Alignment --</option>
+                        <option value="Yes">Yes, completely aligned</option>
+                        <option value="Partially">Partially aligned</option>
+                        <option value="No">No, completely different field</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>4. How easy was it to check your results online?</label>
+                    <select name="sec_q4" class="req-f">
+                        <option value="">-- Select Response --</option>
+                        <option value="Easy">Easy, checked instantly</option>
+                        <option value="Moderate">Moderate, took a few tries</option>
+                        <option value="Difficult">Difficult, portal kept crashing</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>5. Did you experience portal system crashes during peak hours?</label>
+                    <select name="sec_q5" class="req-f">
+                        <option value="">-- Select Response --</option>
+                        <option value="Yes">Yes, regularly</option>
+                        <option value="Sometimes">Sometimes during day time</option>
+                        <option value="No">No, it worked smoothly</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>6. Did you receive official SMS notifications on time?</label>
+                    <select name="sec_q6" class="req-f">
+                        <option value="">-- Select Response --</option>
+                        <option value="Yes">Yes, promptly</option>
+                        <option value="Delayed">Yes, but heavily delayed</option>
+                        <option value="No">No, I had to check online manually</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>7. Do you understand the cluster points calculation template?</label>
+                    <select name="sec_q7" class="req-f">
+                        <option value="">-- Select Response --</option>
+                        <option value="Yes">Yes, clearly explained</option>
+                        <option value="No">No, it is confusing</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>8. Did your high school provide career guidance before this application?</label>
+                    <select name="sec_q8" class="req-f">
+                        <option value="">-- Select Response --</option>
+                        <option value="Yes">Yes, comprehensive guidance</option>
+                        <option value="Minimal">Minimal support given</option>
+                        <option value="No">No, I figured it out alone</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>9. Will you apply for inter-institution/course transfers?</label>
+                    <select name="sec_q9" class="req-f">
+                        <option value="">-- Select Intention --</option>
+                        <option value="Yes">Yes, immediately window opens</option>
+                        <option value="Maybe">Maybe, still considering options</option>
+                        <option value="No">No, I am satisfied</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>10. Are you satisfied with the geographical location of the assigned campus?</label>
+                    <select name="sec_q10" class="req-f">
+                        <option value="">-- Select Response --</option>
+                        <option value="Yes">Yes, it is fine</option>
+                        <option value="No">No, too far / insecure / unfavorable</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>11. Are you planning to apply for HEF (Higher Education Funding)?</label>
+                    <select name="sec_q11" class="req-f">
+                        <option value="">-- Select HEF Plan --</option>
+                        <option value="Yes">Yes, I need the government scholarship/loan</option>
+                        <option value="No">No, self-sponsored/private funding</option>
+                        <option value="Unsure">Unsure of how the funding bands work</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>12. 💬 Open Ended: Mention any specific challenges or major hurdles faced during placement:</label>
+                    <textarea name="sec_q12" rows="3" class="req-f" placeholder="Type your experience here..."></textarea>
+                </div>
+            </div>
+            <button type="button" style="margin-top:20px;" onclick="validateQuestions('form-secured')">Submit Responses</button>
+        </div>
+
+        <!-- ================= VIEW 5: FORM B (NOT SECURED A PLACE) ================= -->
+        <div id="form-not-secured" class="view status-form-view">
+            <h2>Category: Not Secured a Place</h2>
+            <div class="grid-questions">
+                <div class="form-group">
+                    <label>1. Did you submit your applications before the initial deadlines?</label>
+                    <select name="not_q1" class="req-f">
+                        <option value="">-- Select Answer --</option>
+                        <option value="Yes">Yes, well on time</option>
+                        <option value="Late">No, rushed near the deadline</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>2. What error status does your portal display?</label>
+                    <select name="not_q2" class="req-f">
+                        <option value="">-- Select Error State --</option>
+                        <option value="No placement matching choices">No placement matching choices</option>
+                        <option value="Application incomplete">Application incomplete</option>
+                        <option value="Payment verification failed">Payment verification failed</option>
+                        <option value="Other system error">Other technical error screen</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>3. Did you meet minimum entry requirements for your selected tracks?</label>
+                    <select name="not_q3" class="req-f">
+                        <option value="">-- Select Answer --</option>
+                        <option value="Yes">Yes, I matched all cluster minimums</option>
+                        <option value="No">No, I miscalculated some clusters</option>
+                        <option value="Unsure">Unsure about tracking criteria</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>4. How many times did you log into the system to resolve this?</label>
+                    <select name="not_q4" class="req-f">
+                        <option value="">-- Select Range --</option>
+                        <option value="1-5 times">1 to 5 times</option>
+                        <option value="6-15 times">6 to 15 times</option>
+                        <option value="Over 15 times">Over 15 times (Constant loops)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>5. Did you try contacting KUCCPS customer service desks?</label>
+                    <select name="not_q5" class="req-f">
+                        <option value="">-- Select Answer --</option>
+                        <option value="Yes via Call/Socials">Yes, via phone calls / social media</option>
+                        <option value="Yes via Huduma Center">Yes, physically visited Huduma Center</option>
+                        <option value="No">No, I haven't reached out</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>6. Was the help desk response effective?</label>
+                    <select name="not_q6" class="req-f">
+                        <option value="">-- Select Help Desk Rating --</option>
+                        <option value="Effective">Effective, issue resolved</option>
+                        <option value="Ineffective">Ineffective, gave generic feedback</option>
+                        <option value="No Response">No response received at all</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>7. Did application fee payment systems work seamlessly?</label>
+                    <select name="not_q7" class="req-f">
+                        <option value="">-- Select Answer --</option>
+                        <option value="Yes">Yes, processed immediately</option>
+                        <option value="No">No, delay in tracking invoice transactions</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>8. Did you pay via eCitizen portal integration options?</label>
+                    <select name="not_q8" class="req-f">
+                        <option value="">-- Select Answer --</option>
+                        <option value="Yes">Yes, used official eCitizen gateway</option>
+                        <option value="No">No, faced authentication blocks</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>9. Did you apply for both Degree and Diploma pathways to secure options?</label>
+                    <select name="not_q9" class="req-f">
+                        <option value="">-- Select Selection Scope --</option>
+                        <option value="Degree Only">Degree courses only</option>
+                        <option value="Diploma Only">TVET / Diploma tracks only</option>
+                        <option value="Both Pathways">Mixed both options to stay safe</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>10. Are you planning to visit a physical support desk center?</label>
+                    <select name="not_q10" class="req-f">
+                        <option value="">-- Select Answer --</option>
+                        <option value="Yes">Yes, planning a physical visit</option>
+                        <option value="No">No, trying to fix it remotely online</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>11. Did lack of clear cut-off information affect your choices?</label>
+                    <select name="not_q11" class="req-f">
+                        <option value="">-- Select Option --</option>
+                        <option value="Yes">Yes, old data caused wrong predictions</option>
+                        <option value="No">No, I understood matching points parameters</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>12. 💬 Open Ended: What do you think went wrong with your application, and what support do you need?</label>
+                    <textarea name="not_q12" rows="3" class="req-f" placeholder="Elaborate on your unique situation here..."></textarea>
+                </div>
+            </div>
+            <button type="button" style="margin-top:20px;" onclick="validateQuestions('form-not-secured')">Submit Responses</button>
+        </div>
+
+        <!-- ================= VIEW 6: FORM C (AWAITING REVISION) ================= -->
+        <div id="form-awaiting" class="view status-form-view">
+            <h2>Category: Awaiting Revision</h2>
+            <div class="grid-questions">
+                <div class="form-group">
+                    <label>1. Is this your 1st revision or 2nd revision loop?</label>
+                    <select name="rev_q1" class="req-f">
+                        <option value="">-- Select Loop --</option>
+                        <option value="First">First Revision Loop</option>
+                        <option value="Second">Second Revision Loop</option>
+                        <option value="Third or More">Third or More Revision Loop</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>2. Which category of courses are you planning to drop?</label>
+                    <select name="rev_q2_select" class="req-f">
+                        <option value="">-- Select Course Category --</option>
+                        <option value="ICT">Information Communication Technology (ICT)</option>
+                        <option value="Business">Business / Commerce / Economics</option>
+                        <option value="Engineering">Engineering / Technical / Architecture</option>
+                        <option value="Humanities">Humanities / Arts / Education</option>
+                        <option value="Other">Other track fields</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>3. What alternative field of courses are you looking into?</label>
+                    <select name="rev_q3_select" class="req-f">
+                        <option value="">-- Select New Target Field --</option>
+                        <option value="Medical">Medical / Health Sciences / Nursing</option>
+                        <option value="Agriculture">Agriculture / Environmental Sciences</option>
+                        <option value="Law">Law / Social Sciences / International Relations</option>
+                        <option value="Pure Sciences">Pure Sciences / Mathematics / Statistics</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>4. Are you changing institutions or just the courses?</label>
+                    <select name="rev_q4" class="req-f">
+                        <option value="">-- Select Target Change --</option>
+                        <option value="Both">Both Institutions and Courses</option>
+                        <option value="Courses Only">Courses Only (Staying in the same institution)</option>
+                        <option value="Institutions Only">Institutions Only (Keeping the same course)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>5. Is your cluster cut-off point sufficient for target changes?</label>
+                    <select name="rev_q5" class="req-f">
+                        <option value="">-- Select Answer --</option>
+                        <option value="Yes">Yes, comfortably above previous cutoff thresholds</option>
+                        <option value="No">No, below cutoff limits</option>
+                        <option value="Unsure">Unsure / Points system dashboard layout is complex</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>6. How clear are the revision instructions on the dashboard?</label>
+                    <select name="rev_q6" class="req-f">
+                        <option value="">-- Select Rating --</option>
+                        <option value="Clear">Clear and easy to follow</option>
+                        <option value="Not Clear">Not Clear / Confusing interface layout</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>7. Are you getting assistance from a cyber café agent?</label>
+                    <select name="rev_q7" class="req-f">
+                        <option value="">-- Select Assistance Status --</option>
+                        <option value="No">No, I do it myself via personal laptop/phone</option>
+                        <option value="Yes">Yes, relying heavily on cyber attendants</option>
+                        <option value="Family/Friend">No, guided by parent/teacher networks</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>8. Have you checked the available capacity lists?</label>
+                    <select name="rev_q8" class="req-f">
+                        <option value="">-- Select Answer --</option>
+                        <option value="Yes">Yes, tracked available vacancies document lists</option>
+                        <option value="No">No, could not locate available vacancy metrics</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>9. Do you find the revision window timeline sufficient?</label>
+                    <select name="rev_q9" class="req-f">
+                        <option value="">-- Select Evaluation --</option>
+                        <option value="Yes">Yes, allocated application time frames are enough</option>
+                        <option value="No">No, application date brackets are too rushed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>10. Did you track daily application trends update lists?</label>
+                    <select name="rev_q10" class="req-f">
+                        <option value="">-- Select Tracking Status --</option>
+                        <option value="Yes">Yes, monitored application competitiveness indexes</option>
+                        <option value="No">No, was completely unaware trends exist</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>11. Are your parents or guardians guiding your revision choices?</label>
+                    <select name="rev_q11" class="req-f">
+                        <option value="">-- Select Guidance Track --</option>
+                        <option value="Yes">Yes, they actively shape decision courses</option>
+                        <option value="No">No, I have been left to choose independently</option>
+                        <option value="Partial">Slightly, though we hold conflicting views</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>12. 💬 Open Ended: Share your overall experience or frustrations with this KUCCPS revision process:</label>
+                    <textarea name="rev_q12" rows="3" class="req-f" placeholder="Write any specific system bugs, eCitizen transaction lags, or selection concerns here..."></textarea>
+                </div>
+            </div>
+            <button type="button" style="margin-top:20px;" onclick="validateQuestions('form-awaiting')">Submit Responses</button>
+        </div>
+
+        <!-- ================= VIEW 7: SATISFACTION EVALUATION ================= -->
+        <div id="view-satisfaction" class="view">
+            <h2>Final Evaluation Step</h2>
+            <div class="form-group">
+                <label style="text-align: center;">On a scale of 0 to 10, how satisfied are you with the overall KUCCPS placement process?</label>
+                <p style="text-align: center; font-size: 13px; color: #555;">(0 = Extremely Dissatisfied, 10 = Extremely Satisfied)</p>
+                <div class="radio-group">
+                    <script>
+                        for(let i=0; i<=10; i++) {
+                            document.write(`
+                                <label class="radio-label">
+                                    ${i}
+                                    <input type="radio" name="satisfaction_rating_radio" value="${i}" onclick="setSatisfactionValue(${i})">
+                                </label>
+                            `);
+                        }
+                    </script>
+                </div>
+            </div>
+            <button type="button" id="btnCompleteSurvey" onclick="submitDataToGoogleSheets()">Complete Survey</button>
+        </div>
+
+        <!-- ================= VIEW 8: ROTATING PROCESSING CIRCLE ================= -->
+        <div id="view-processing" class="view">
+            <div class="loader-container" style="display: flex;">
+                <div class="spinner"></div>
+                <p style="font-weight: 600; color: #555;">Uploading response data securely... Please wait.</p>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 9: ERROR RETRY SCREEN ================= -->
+        <div id="view-error-retry" class="view">
+            <h2>⚠️ Transmission Error</h2>
+            <div class="error-message" style="background-color: #fdf3f3; color: #a94442; border-color: #f2dede;">
+                <strong>Submission Failed:</strong> Network connection timed out after 1 minute or a transmission error occurred. Your answers are saved locally. Please click below to try pushing your entry again.
+            </div>
+            <button type="button" style="background-color: var(--warning-color); color:#333;" onclick="submitDataToGoogleSheets()">Try Submitting Again</button>
+        </div>
+
+        <!-- ================= VIEW 10: SUCCESS PAGE ================= -->
+        <div id="view-success" class="view">
+            <h2>Thank You!</h2>
+            <div style="text-align: center; padding: 20px;">
+                <p style="font-size: 18px; color: #28a745; font-weight: bold;">Data Submitted Successfully! ✅</p>
+                <p>Your response has been stored securely in our database.</p>
+            </div>
+        </div>
+
+        <!-- ================= COMMON INLINE STATUS ALERT SYSTEM ================= -->
+        <div id="statusAlertBox" class="status-alert">Please select an item.</div>
+
+        <!-- ================= COMMON FORM FOOTER ================= -->
+        <footer>
+            &copy; 2026 KUCCPS Academic Research Project Panel. All Rights Reserved.
+        </footer>
+    </form>
+</div>
+
+<script>
+    const GOOGLE_APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx8qGEAMp8cZc81lPQX0gSfjD0gO_371XChO8MZo58dg_9KaU0qkdypLO-I05oENBHA/exec";
+
+    function switchView(viewId) {
+        hideAlert();
+        document.querySelectorAll('.view').forEach(view => {
+            view.classList.remove('active');
+        });
+        document.getElementById(viewId).classList.add('active');
+    }
+
+    function showAlert(message) {
+        const box = document.getElementById('statusAlertBox');
+        box.innerText = message;
+        box.style.display = 'block';
+    }
+
+    function hideAlert() {
+        document.getElementById('statusAlertBox').style.display = 'none';
+    }
+
+    function validateLandingPage() {
+        const yearSelect = document.getElementById('kcse_year_select');
+        const selectedYear = yearSelect.value;
+        yearSelect.classList.remove('invalid-input');
+
+        if (!selectedYear) {
+            yearSelect.classList.add('invalid-input');
+            showAlert("Please select item.");
+            return;
+        }
+
+        document.getElementById('hidden_kcse_year').value = selectedYear;
+
+        if (selectedYear === "2024" || selectedYear === "2025") {
+            switchView('view-status-selection');
+        } else {
+            switchView('view-invalid-year');
+        }
+    }
+
+    function exitSurvey() {
+        window.location.href = "https://google.com";
+    }
+
+    function handleStatusRouting(statusValue) {
+        hideAlert();
+        const nameField = document.getElementById('user_full_name');
+        nameField.classList.remove('invalid-input');
+
+        if (nameField.value.trim() === "") {
+            nameField.classList.add('invalid-input');
+            document.getElementById('status_select').value = "";
+            showAlert("Please fill this field.");
+            return;
+        }
+
+        document.querySelectorAll('.status-form-view').forEach(formView => {
+            formView.classList.remove('active');
+        });
+
+        if (!statusValue) return;
+
+        document.getElementById('hidden_placement_status').value = statusValue;
+
+        if (statusValue === "secured") {
+            switchView('form-secured');
+        } else if (statusValue === "not_secured") {
+            switchView('form-not-secured');
+        } else if (statusValue === "awaiting_revision") {
+            switchView('form-awaiting');
+        }
+    }
+
+    function validateQuestions(containerId) {
+        hideAlert();
+        const inputs = document.querySelectorAll(`#${containerId} .req-f`);
+        let missingField = false;
+
+        inputs.forEach(input => {
+            input.classList.remove('invalid-input');
+            if (input.value.trim() === "") {
+                input.classList.add('invalid-input');
+                missingField = true;
+            }
+        });
+
+        if (missingField) {
+            showAlert("Please fill this field.");
+            return;
+        }
+
+        switchView('view-satisfaction');
+    }
+
+    function setSatisfactionValue(val) {
+        document.getElementById('hidden_satisfaction').value = val;
+        hideAlert();
+    }
+
+    function submitDataToGoogleSheets() {
+        hideAlert();
+        const rating = document.getElementById('hidden_satisfaction').value;
+        
+        if (rating === "") {
+            showAlert("Please select item.");
+            return;
+        }
+
+        switchView('view-processing');
+
+        if (GOOGLE_APP_SCRIPT_URL === "YOUR_DEPLOYED_WEB_APP_URL_HERE") {
+            setTimeout(() => {
+                switchView('view-success');
+            }, 1500);
+            return;
+        }
+
+        const form = document.getElementById('researchForm');
+        const formData = new FormData(form);
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => {
+            controller.abort();
+        }, 60000); 
+
+        fetch(GOOGLE_APP_SCRIPT_URL, {
+            method: 'POST',
+            body: formData,
+            signal: controller.signal
+        })
+        .then(response => {
+            clearTimeout(timeoutId);
+            switchView('view-success');
+        })
+        .catch(error => {
+            clearTimeout(timeoutId);
+            console.error('Data pipeline error:', error);
+            switchView('view-error-retry'); 
+        });
+    }
+</script>
+</body>
+</html>
